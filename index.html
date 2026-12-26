@@ -1,43 +1,428 @@
-!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="uz">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#873f70">
-
 <title>Sut bezi salomatligi</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-
 * {
-
   box-sizing: border-box;
-
   margin: 0;
-
   padding: 0;
-
 }
 
 body {
-
   font-family: Arial, sans-serif;
-
   background: #f7f5f8;
-
   color: #302735;
-
   padding-bottom: 35px;
-
 }
 
 header {
+  background: linear-gradient(135deg,#8c4778,#bd7da5);
+  color: white;
+  padding: 30px 22px;
+  border-radius: 0 0 27px 27px;
+}
 
-  background: linear-gradie
+header h1 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+header p {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.container {
+  padding: 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 17px;
+  box-shadow: 0 3px 15px #39203c0b;
+}
+
+.card h2 {
+  color: #88466f;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.card p {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.info {
+  background: #f8edf4;
+  border-left: 4px solid #a65c89;
+  padding: 13px;
+  border-radius: 9px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+label.field {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"] {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ded7e0;
+  border-radius: 11px;
+  font-size: 16px;
+  background: #fff;
+}
+
+.question {
+  border-bottom: 1px solid #eee8ef;
+  padding: 15px 0;
+}
+
+.question p {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.options {
+  display: flex;
+  gap: 20px;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+
+.options input {
+  accent-color: #934c7d;
+  width: 18px;
+  height: 18px;
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #8c4778;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+#result {
+  display: none;
+  background: #f8edf4;
+  border-radius: 13px;
+  padding: 17px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #8c8490;
+  font-size: 12px;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌸 Sut bezi salomatligi</h1>
+  <p>
+    Ayollar salomatligini asrash va sut bezi
+    kasalliklarini erta aniqlashga qaratilgan
+    raqamli skrining platformasi.
+  </p>
+</header>
+
+<div class="container">
+
+  <section class="card">
+    <h2>Biz haqimizda</h2>
+    <p>
+      Sut bezi salomatligi har bir ayol uchun muhim.
+      Kasallik belgilarini erta aniqlash, profilaktik
+      ko‘riklardan o‘tish va o‘z vaqtida shifokorga
+      murojaat qilish sog‘liqni saqlashda muhim
+      ahamiyatga ega.
+    </p>
+
+    <div class="info">
+      Ushbu platforma aholining xabardorligini
+      oshirish va dastlabki skrining so‘rovnomasini
+      o‘tkazish uchun ishlab chiqilmoqda.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>📋 Dastlabki skrining</h2>
+    <p>
+      Iltimos, quyidagi ma'lumotlarni to‘g‘ri kiriting.
+    </p>
+
+    <form id="screeningForm">
+
+      <label class="field" for="name">
+        Ism va familiya
+      </label>
+      <input
+        type="text"
+        id="name"
+        placeholder="Ism va familiyangiz"
+        required
+      >
+
+      <label class="field" for="phone">
+        Telefon raqami
+      </label>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="+998 XX XXX XX XX"
+        required
+      >
+
+      <label class="field" for="age">
+        Yoshingiz
+      </label>
+      <input
+        type="number"
+        id="age"
+        min="18"
+        max="100"
+        placeholder="Yoshingiz"
+        required
+      >
+
+      <h2 style="margin-top:25px">
+        Skrining savollari
+      </h2>
+
+      <p style="font-size:13px;color:#777">
+        Har bir savolga javob bering.
+      </p>
+
+      <div id="questions"></div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" required>
+        <span>
+          Shaxsiy ma'lumotlarimdan skrining
+          maqsadida foydalanishga roziman.
+        </span>
+      </label>
+
+      <button type="submit">
+        So‘rovnomani yakunlash
+      </button>
+
+    </form>
+
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>⚕️ Muhim ma'lumot</h2>
+    <p>
+      Ushbu so‘rovnoma tibbiy tashxis qo‘ymaydi.
+      Natijalar shifokor ko‘rigini, mammografiya,
+      UTT va boshqa zarur tekshiruvlarni
+      almashtirmaydi.
+    </p>
+
+    <div class="info">
+      Sut bezida yangi tugun, qonli ajralma,
+      terining tortilishi yoki boshqa yangi
+      o‘zgarishlar kuzatilsa, shifokorga murojaat
+      qiling.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Sut bezi salomatligi loyihasi<br>
+  Profilaktika • Xabardorlik • Erta aniqlash
+</footer>
+
+<script>
+
+const tg = window.Telegram.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+const questionList = [
+  "Sut bezida tugun yoki shish sezganmisiz?",
+  "Sut bezida doimiy yoki yangi og‘riq bormi?",
+  "Sut bezi terisida o‘zgarish yoki tortilish bormi?",
+  "Ko‘krak uchining ichkariga tortilishi kuzatilganmi?",
+  "Ko‘krak uchidan noodatiy ajralma keladimi?",
+  "Qo‘ltiq ostida tugun yoki shish sezganmisiz?",
+  "Sut bezlari shakli yoki hajmida yangi o‘zgarish bormi?",
+  "Avval sut bezi kasalligi bilan davolanganmisiz?",
+  "Oilada sut bezi saratoni bilan kasallanganlar bormi?",
+  "Oxirgi yillarda sut bezi bo‘yicha shifokor ko‘rigidan o‘tganmisiz?"
+];
+
+const questions = document.getElementById("questions");
+
+questionList.forEach((question, index) => {
+  const div = document.createElement("div");
+  div.className = "question";
+
+  div.innerHTML = `
+    <p>${index + 1}. ${question}</p>
+    <div class="options">
+      <label>
+        <input type="radio" name="q${index}" value="yes" required>
+        Ha
+      </label>
+      <label>
+        <input type="radio" name="q${index}" value="no">
+        Yo‘q
+      </label>
+    </div>
+  `;
+
+  questions.appendChild(div);
+});
+
+document.getElementById("screeningForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const age = Number(document.getElementById("age").value);
+
+  if (!name || !phone || age < 18 || age > 100) {
+    alert("Ma'lumotlarni to‘g‘ri kiriting.");
+    return;
+  }
+
+  let yesCount = 0;
+  let answers = [];
+
+  for (let i = 0; i < questionList.length; i++) {
+    const selected = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+
+    if (!selected) {
+      alert("Barcha savollarga javob bering.");
+      return;
+    }
+
+    if (selected.value === "yes") {
+      yesCount++;
+    }
+
+    answers.push({
+      question: questionList[i],
+      answer: selected.value
+    });
+  }
+
+  const result = document.getElementById("result");
+
+  let message = "";
+
+  if (answers.slice(0, 8).some(a => a.answer === "yes")) {
+    message =
+      "Sizda qo‘shimcha tibbiy baholashni talab qiladigan belgilar mavjud. Mammolog yoki onkolog ko‘rigiga murojaat qiling.";
+  } else if (answers[8].answer === "yes") {
+    message =
+      "Oilaviy tarixni hisobga olib, shifokor bilan individual xavfni baholash tavsiya etiladi.";
+  } else {
+    message =
+      "So‘rovnomada asosiy xavotirli belgilar qayd etilmadi. Bu kasallik yo‘qligini anglatmaydi. Yosh va individual xavfga mos profilaktik ko‘riklarni davom ettiring.";
+  }
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    <h3>So‘rovnoma yakunlandi</h3>
+    <p><b>${name}</b>, javoblaringiz qabul qilindi.</p>
+    <p>Ha javoblari: ${yesCount} ta</p>
+    <p>${message}</p>
+    <p style="font-size:12px;margin-top:12px">
+      Bu avtomatik dastlabki xulosa bo‘lib,
+      tibbiy tashxis hisoblanmaydi.
+    </p>
+  `;
+
+  result.scrollIntoView({behavior:"smooth"});
+
+  const submission = {
+    name,
+    phone,
+    age,
+    answers,
+    yesCount,
+    submittedAt: new Date().toISOString()
+  };
+
+  // Ma'lumotlar hozircha faqat shu qurilmadagi
+  // joriy sahifa ishlashi davomida mavjud.
+  // Serverga yuborish keyingi bosqichda ulanadi.
+
+  console.log("Screening submission:", submission);
+
+  if (tg && tg.HapticFeedback) {
+    tg.HapticFeedback.notificationOccurred("success");
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
